@@ -1,96 +1,164 @@
-# キャラクター追加ガイド（DLC）
+# キャラクター追加ガイド
 
-[← Emoの紹介ページに戻る](README.md)
+[Emoの紹介ページに戻る](README.md)
 
-Emoでは、標準キャラクターとは別に、自作や配布されたキャラクターをZIPパックとして追加できます。AIの導入は必須ではありません。以下は0.17.29の仕様です。
+好きなキャラクターの表情画像19枚を用意し、ZIPにまとめてEmoに追加できます。
 
-## キャラクターを追加する
+## 追加方法
 
-1. 信頼できる配布元から、Emo用のキャラクターZIPを用意します。ZIPは展開せずそのまま使用します。
-2. Emoを起動して、左下の歯車から「設定」→「キャラクター」を開きます。
-3. 「＋ キャラクターを追加（ZIP）」を押し、用意したZIPを選択します。
-4. 追加人数が増え、キャラクターの選択欄に追加した名前が表示されることを確認します。
-5. スレッドへ戻って表示を確認します。
+1. 表情画像を用意します。AIで作成するか、手持ちの画像を使用してください。
+2. 画像をZIPにまとめます。下のZIP作成用プロンプトを利用できます。
+3. Emoの **設定 → キャラクター → ＋ キャラクターを追加（ZIP）** でZIPを展開せずに選択します。
 
-![キャラクターの追加・編集画面](assets/04-characters.png)
+<img src="assets/04-characters.png" alt="キャラクター追加画面" width="680">
 
-「追加キャラも住人に自動で割り当てる」を有効にすると、追加キャラも自動割り当ての候補になります。特定のキャラクターを表示したくない場合は、編集画面で「有効」をオフにできます。「画像を隠す」では画像だけを非表示にできます。
+## 必要な表情画像
 
-## 自分だけのキャラクターを作る
+**19種類・透過PNG・256 × 256 px・1枚1 MB以下**（ZIPは16 MB以下）
 
-### 1. 画像を準備する
+<table>
+<tr>
+<td align="center"><img src="assets/guide-01-G01.png" width="92" alt="通常"><br><strong>通常</strong><br><code>G01.png</code></td>
+<td align="center"><img src="assets/guide-01-G02.png" width="92" alt="発言"><br><strong>発言</strong><br><code>G02.png</code></td>
+<td align="center"><img src="assets/guide-01-G03.png" width="92" alt="微笑み"><br><strong>微笑み</strong><br><code>G03.png</code></td>
+<td align="center"><img src="assets/guide-01-G04.png" width="92" alt="真顔"><br><strong>真顔</strong><br><code>G04.png</code></td>
+<td align="center"><img src="assets/guide-01-G05.png" width="92" alt="横目"><br><strong>横目</strong><br><code>G05.png</code></td>
+</tr>
+<tr>
+<td align="center"><img src="assets/guide-01-G06.png" width="92" alt="半目"><br><strong>半目</strong><br><code>G06.png</code></td>
+<td align="center"><img src="assets/guide-01-G07.png" width="92" alt="思案"><br><strong>思案</strong><br><code>G07.png</code></td>
+<td align="center"><img src="assets/guide-01-G08.png" width="92" alt="脱力"><br><strong>脱力</strong><br><code>G08.png</code></td>
+<td align="center"><img src="assets/guide-01-G09.png" width="92" alt="説明"><br><strong>説明</strong><br><code>G09.png</code></td>
+<td align="center"><img src="assets/guide-01-G10.png" width="92" alt="熱弁"><br><strong>熱弁</strong><br><code>G10.png</code></td>
+</tr>
+<tr>
+<td align="center"><img src="assets/guide-01-E01.png" width="92" alt="喜び"><br><strong>喜び</strong><br><code>E01.png</code></td>
+<td align="center"><img src="assets/guide-01-E03.png" width="92" alt="悲しみ"><br><strong>悲しみ</strong><br><code>E03.png</code></td>
+<td align="center"><img src="assets/guide-01-E05.png" width="92" alt="期待"><br><strong>期待</strong><br><code>E05.png</code></td>
+<td align="center"><img src="assets/guide-01-E09.png" width="92" alt="不満"><br><strong>不満</strong><br><code>E09.png</code></td>
+<td align="center"><img src="assets/guide-01-E10.png" width="92" alt="激怒"><br><strong>激怒</strong><br><code>E10.png</code></td>
+</tr>
+<tr>
+<td align="center"><img src="assets/guide-01-C01.png" width="92" alt="疑問"><br><strong>疑問</strong><br><code>C01.png</code></td>
+<td align="center"><img src="assets/guide-01-C04.png" width="92" alt="笑い"><br><strong>笑い</strong><br><code>C04.png</code></td>
+<td align="center"><img src="assets/guide-01-S01.png" width="92" alt="グギィ！"><br><strong>グギィ！</strong><br><code>S01.png</code></td>
+<td align="center"><img src="assets/guide-01-S05.png" width="92" alt="絶望"><br><strong>絶望</strong><br><code>S05.png</code></td>
+<td></td>
+</tr>
+</table>
 
-1人分のキャラクターは、通常の表情を含む19種類の画像で構成します。絵柄や衣装、髪型、小物の位置と顔の大きさを揃え、表情だけを変えると会話中の切り替えが自然になります。
+## AIに依頼する
 
-| 項目 | 規格 |
-| --- | --- |
-| 画像形式 | 背景透過PNG（RGBA推奨） |
-| 画像サイズ | 256 × 256 px |
-| 枚数 | 1人につき19枚（すべて別の表情） |
-| 画像の容量 | 1枚1 MB以下 |
-| ZIPの容量 | 16 MB以下 |
-| キャラクター名 | 64文字以内・既存キャラと重複しない名前 |
+### 表情画像を作成する
 
-<p align="center"><img src="assets/expression-01.png" alt="通常" width="100"> <img src="assets/expression-02.png" alt="喜び" width="100"> <img src="assets/expression-03.png" alt="疑問" width="100"> <img src="assets/expression-04.png" alt="悲しみ" width="100"> <img src="assets/expression-05.png" alt="激怒" width="100"></p>
-<p align="center"><sub>表情の制作例（標準素材。自作品には自分の画像を用意してください）</sub></p>
+作りたいキャラクターの画像や設定と一緒に、以下のプロンプトを画像生成AIに送ってください。コード欄のコピー機能で全文をコピーできます。
 
-### 2. 表情19種類の一覧
+<details>
+<summary>画像生成用プロンプト</summary>
 
-| コード | 表情 | コード | 表情 |
-| --- | --- | --- | --- |
-| G01 | 通常 | G02 | 発言 |
-| G03 | 微笑み | G04 | 真顔 |
-| G05 | 横目 | G06 | 半目 |
-| G07 | 思案 | G08 | 脱力 |
-| G09 | 説明 | G10 | 熱弁 |
-| E01 | 喜び | E03 | 悲しみ |
-| E05 | 期待 | E09 | 不満 |
-| E10 | 激怒 | C01 | 疑問 |
-| C04 | 笑い | S01 | グギィ！ |
-| S05 | 絶望 | | |
+```text
+添付した作成対象のキャラクター画像を基準に、Emoで使用する19種類の表情画像を作成してください。元画像がない場合は、私のキャラクター指定に従ってください。
 
-制作途中では、最初に通常（G01）を完成させ、残りの18枚をその画像に合わせて作ることをおすすめします。単一の画像を複数の表情に使い回さないでください。
+・顔、髪型、髪色、体型、衣装を全画像で統一する。
+・同じ正方形のバストアップ構図を基本にし、顔の大きさ、目の高さ、人物の位置を揃える。表情や仕草は明確に描き分ける。
+・背景は完全に透過させ、文字や透かしを入れない。
+・透過PNG、256×256px、1枚1MB以下。19枚を個別の画像にして、次のファイル名で用意する。画像生成だけで対応できない場合は、後でファイル加工を行う。
+・同じ画像を複数の表情に流用しない。
 
-### 3. Emoの編集機能でZIPを作る
+G01.png：通常（自然な無表情）
+G02.png：発言（話している口元）
+G03.png：微笑み（穏やかな笑顔）
+G04.png：真顔（真剣で冷静）
+G05.png：横目（横をちらりと見る）
+G06.png：半目（目を半分閉じる）
+G07.png：思案（考え込む仕草）
+G08.png：脱力（力が抜けた表情）
+G09.png：説明（落ち着いて説明する）
+G10.png：熱弁（熱意を込めて語る）
+E01.png：喜び（嬉しさが伝わる笑顔）
+E03.png：悲しみ（眉尻が下がる悲しい顔）
+E05.png：期待（目を輝かせて待つ）
+E09.png：不満（不服そうに眉を寄せる）
+E10.png：激怒（強い怒り）
+C01.png：疑問（首をかしげる）
+C04.png：笑い（思わず吹き出す）
+S01.png：グギィ！（羨ましくて悔しい、歯を食いしばる）
+S05.png：絶望（望みを失い、虚脱した表情）
+```
 
-ZIPを手作業で組み立てるより、Emoの書き出し機能を使う方法をおすすめします。
+</details>
 
-1. 「設定」→「キャラクター」を開き、まだ自分で編集していない標準キャラクターを一時的な編集枠として選びます。既に変更した設定や画像がある場合は、先に控えやバックアップを取ってください。
-2. 表示名に新しいキャラクターの名前を入力し、「名前を保存」を押します。
-3. 表情を1つ選択し、「画像を差し替え」で対応する自作PNGを指定します。すべての19種類で繰り返します。
-4. 必要に応じて「設定」→「割り当てルール」で名前・語句の条件を調整します。不要な既存の語句を引き継がないよう確認してください。
-5. 「キャラZIPを書き出す」を押し、任意の場所に保存します。書き出しには現在の表情画像と名前・キーワードなどの設定が含まれます。
-6. 一時的な編集枠の画像・名前・割り当てルールを元に戻してから、作成したZIPを「＋ キャラクターを追加（ZIP）」で読み込みます。画像を元に戻すには、未編集だった枠で「全画像を元に戻す」を使えます。以前から変更していた画像も復元されるため注意してください。
-7. 新しいキャラクターが追加され、標準キャラとは別に選択できることを確認します。
+### 標準キャラクターと絵柄を合わせる（任意）
 
-**自作ZIPを共有する場合、標準素材を1枚も残さず、自分に共有する権利がある19枚にすべて差し替えてください。**
+参考PNGを保存し、作成対象の画像と区別して添付します。以下の追加プロンプトを画像生成用プロンプトに追記してください。
 
-ZIPの内部にはキャラクター情報ファイル（character.json）と表情PNGが必要です。手作業で作成する場合は、Emoが書き出したZIPのファイル名・階層・メタデータの構造を参照し、すべての画像を入れ替えてください。単に画像をZIPにまとめるだけでは取り込めない場合があります。
+<table>
+<tr>
+<td align="center"><a href="assets/guide-01-G01.png"><img src="assets/guide-01-G01.png" width="76" alt="標準 01"><br>標準 01 PNG</a></td>
+<td align="center"><a href="assets/guide-02-G01.png"><img src="assets/guide-02-G01.png" width="76" alt="標準 02"><br>標準 02 PNG</a></td>
+<td align="center"><a href="assets/guide-03-G01.png"><img src="assets/guide-03-G01.png" width="76" alt="標準 03"><br>標準 03 PNG</a></td>
+<td align="center"><a href="assets/guide-04-G01.png"><img src="assets/guide-04-G01.png" width="76" alt="標準 04"><br>標準 04 PNG</a></td>
+<td align="center"><a href="assets/guide-05-G01.png"><img src="assets/guide-05-G01.png" width="76" alt="標準 05"><br>標準 05 PNG</a></td>
+</tr>
+<tr>
+<td align="center"><a href="assets/guide-06-G01.png"><img src="assets/guide-06-G01.png" width="76" alt="標準 06"><br>標準 06 PNG</a></td>
+<td align="center"><a href="assets/guide-07-G01.png"><img src="assets/guide-07-G01.png" width="76" alt="標準 07"><br>標準 07 PNG</a></td>
+<td align="center"><a href="assets/guide-08-G01.png"><img src="assets/guide-08-G01.png" width="76" alt="標準 08"><br>標準 08 PNG</a></td>
+<td align="center"><a href="assets/guide-09-G01.png"><img src="assets/guide-09-G01.png" width="76" alt="標準 09"><br>標準 09 PNG</a></td>
+<td align="center"><a href="assets/guide-10-G01.png"><img src="assets/guide-10-G01.png" width="76" alt="標準 10"><br>標準 10 PNG</a></td>
+</tr>
+</table>
 
-## 追加したキャラクターをカスタマイズする
+画像をクリックし、PNGのダウンロードボタンから保存できます。
 
-- **自動割り当て**：キャラクター設定の「追加キャラも住人に自動で割り当てる」を切り替えます。
-- **割り当てルール**：語句が一致したときだけ使うなど、条件を設定できます。
-- **表情・サイズ**：自動表情か固定表情、表示サイズ、使用しない表情などを調整できます。
-- **個別の画像差し替え**：表情を選択して画像を差し替えます。変更した画像は「元の画像に戻す」で復元できます。
+<details>
+<summary>絵柄統一用の追加プロンプト</summary>
 
-## 取り込めないとき
+```text
+添付したEmo標準キャラクターのPNGは絵柄の参考資料です。作成対象のキャラクターとは区別してください。線画の太さ、頭身、デフォルメの度合い、色彩、陰影、描き込みの密度、表情の表現方法、構図や余白を参考画像に合わせてください。ただし参考キャラクターの容姿や衣装はコピーせず、作成対象の固有の特徴を維持してください。
+```
 
-| 表示・状況 | 確認すること |
-| --- | --- |
-| 不足している表情 | 19種類すべてが含まれているか |
-| 画像の形式や背景透過のエラー | 256×256の透過PNGで、1枚1 MB以下か |
-| 別の表情と重複 | 19枚がそれぞれ異なる画像か |
-| 登録済みの名前または画像 | 既存のキャラクターと重複していないか |
-| ZIP容量エラー | 16 MB以下か、1人分だけ入っているか |
-| 追加したのに表示されない | 有効・画像の非表示・自動割り当て・割り当てルールの設定を確認 |
+</details>
 
-問題が解決しない場合は、[匿名受付フォーム](https://docs.google.com/forms/d/e/1FAIpQLSeYB9yuylVQMY3r37d1h7tonIPs5yVkXkJZF9tudZVbzaUSkA/viewform) からEmoのバージョンとエラー内容をご報告ください。個人情報・Cookie・認証情報は入力しないでください。
+### 画像をリネームしてZIPにする
 
-## 自作キャラクターの共有について
+用意した19枚の画像と一緒に、ファイル加工に対応したAIに送ってください。
 
-共有する画像や設定について、必要な権利や許諾を確認してください。第三者のキャラクターなど許可のない素材、Emoの標準キャラクター素材を含むパックの無断再配布は行わないでください。書き出したZIPに個人情報や公開したくない語句が含まれていないかも確認してください。Emo本体・改変版の再配布や商用利用は同梱の利用規約に従ってください。
+<details>
+<summary>ZIP作成用プロンプト</summary>
 
-このガイドはキャラクターZIPの作成・導入を説明するもので、公式DLCストアや有料DLCの提供を案内するものではありません。
+```text
+添付したキャラクターの表情画像を、Emoのキャラクター追加用ZIPとして加工してください。
+・表情と対応するファイル名を確認し、以下の19枚にリネームする。
+・すべて透過PNG、256×256px、1枚1MB以下にする。必要な場合は構図を保って余白調整・縮小し、人物を変形させない。元絵を描き直さない。
+・19枚に重複がなく、背景透過されていることを確認する。不足や判別不能な画像がある場合は報告する。
+・character.json（UTF-8）を作成し、{"name":"キャラクター名","keywords":[],"scope":"from","only":false} の名前を希望の表示名（64文字以内・既存キャラクターと重複しない名前）に変更する。指定がなければ名前を確認する。
+・Emoで書き出したキャラクターZIPを参考資料として添付している場合は、その構成に従う。
+・ZIP直下にcharacter.jsonと19枚のPNGを収録し、余計なファイルや親フォルダーを含めない。ZIPは16MB以下にし、ダウンロードできるファイルとして渡す。
+
+G01.png：通常
+G02.png：発言
+G03.png：微笑み
+G04.png：真顔
+G05.png：横目
+G06.png：半目
+G07.png：思案
+G08.png：脱力
+G09.png：説明
+G10.png：熱弁
+E01.png：喜び
+E03.png：悲しみ
+E05.png：期待
+E09.png：不満
+E10.png：激怒
+C01.png：疑問
+C04.png：笑い
+S01.png：グギィ！
+S05.png：絶望
+```
+
+</details>
+
+作成したZIPを追加方法の手順3で選択してください。
 
 [Emoの紹介ページに戻る](README.md)
