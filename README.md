@@ -1,19 +1,109 @@
-# Emo
+<p align="center"><img src="assets/emo-logo.png" alt="Emo" width="84"></p>
+<h1 align="center">Emo</h1>
+<p align="center"><strong>表情で読む、5ch専用ブラウザ。</strong></p>
+<p align="center">レスをキャラクターの表情と吹き出しで表示する、Windows向けの無料専用ブラウザです。</p>
+<p align="center"><a href="#ダウンロードと使い方">ダウンロード</a> · <a href="#主な機能">主な機能</a> · <a href="#ご意見不具合報告">ご意見・不具合報告</a></p>
 
-Emoは個人が開発する非公式の5ちゃんねる専用ブラウザです。5ちゃんねる運営とは関係ありません。
+![そらいろテーマでの返信ツリー表示](assets/01-thread-sky.png)
 
-## ダウンロード
+*スレッド画面（そらいろテーマ・架空の会話）*
 
-現在は公開準備中です。アプリ本体はまだ配布していません。公開後は [Releases](https://github.com/EmoBrowser/Emo/releases) からダウンロードできます。
+## 主な機能
 
-## 更新情報
+### キャラクターと表情
 
-公開後の更新情報はアプリ内およびリリースページで案内します。
+レスの内容や投稿者に応じてキャラクターを表示。標準で10人・190枚の表情画像（1人につき19種類）を収録しています。
+
+<p align="center">
+  <img src="assets/character-01.png" alt="標準キャラクター1" width="100">
+  <img src="assets/character-02.png" alt="標準キャラクター2" width="100">
+  <img src="assets/character-03.png" alt="標準キャラクター3" width="100">
+  <img src="assets/character-04.png" alt="標準キャラクター4" width="100">
+  <img src="assets/character-05.png" alt="標準キャラクター5" width="100">
+</p>
+<p align="center">
+  <img src="assets/character-06.png" alt="標準キャラクター6" width="100">
+  <img src="assets/character-07.png" alt="標準キャラクター7" width="100">
+  <img src="assets/character-08.png" alt="標準キャラクター8" width="100">
+  <img src="assets/character-09.png" alt="標準キャラクター9" width="100">
+  <img src="assets/character-10.png" alt="標準キャラクター10" width="100">
+</p>
+<p align="center"><sub>標準キャラクター10人</sub></p>
+
+<p align="center">
+  <img src="assets/expression-01.png" alt="通常" title="通常" width="100">
+  <img src="assets/expression-02.png" alt="喜び" title="喜び" width="100">
+  <img src="assets/expression-03.png" alt="疑問" title="疑問" width="100">
+  <img src="assets/expression-04.png" alt="悲しみ" title="悲しみ" width="100">
+  <img src="assets/expression-05.png" alt="激怒" title="激怒" width="100">
+</p>
+<p align="center"><sub>通常・喜び・疑問・悲しみ・激怒</sub></p>
+
+キャラクターの追加、割り当てルールの設定、表情画像の差し替えができます。キャラクター画像を非表示にすることもできます。
+
+![キャラクターと表情の設定画面](assets/04-characters.png)
+
+### 感情分析AI
+
+投稿の文章から感情を推定し、キャラクターの表情に反映します。
+
+- AIの追加は任意。追加しなくても簡易判定で利用できます。
+- モデル導入後の解析はPC内で行います。
+- AI導入時のオンライン取得は約445 MB、推奨空き容量は2 GBです。
+- AIの感度調整、独自語録、簡易判定への切り替えに対応。
+
+<p align="center"><img src="assets/05-ai-guide.png" alt="感情分析AIの導入案内" width="48%"> <img src="assets/06-ai-installed.png" alt="AI導入後の設定画面" width="48%"></p>
+
+※ 表情は推定結果であり、投稿者の実際の感情を保証するものではありません。
+
+### 会話を追いやすい表示
+
+返信ツリーと時系列表示を切り替えられます。ライト・ダーク・そらいろのテーマと、システム設定に連動するモードを用意しています。
+
+| ライト | ダーク |
+| :---: | :---: |
+| ![ライトテーマ](assets/02-thread-light.png) | ![ダークテーマ](assets/03-thread-dark.png) |
+
+### 専用ブラウザとしての機能
+
+- スレッドの閲覧・更新・投稿、お気に入り、履歴、保存ログ
+- NG・ミュート、レスの絞り込み、画像・動画のサムネイル設定
+- キャラクター割り当て、画像差し替え、設定の保存
+
+### アプリ内更新
+
+アプリ内で更新情報を確認できます。公開後はGitHub Releasesから更新版を取得し、利用者が「再起動して適用」を選ぶと更新する仕組みです。自動確認はオフにでき、手動確認にも対応しています。
+
+![アプリ内更新の設定画面](assets/08-updates.png)
+
+## ダウンロードと使い方
+
+**現在は公開準備中です。アプリ本体はまだ配布していません。**
+
+公開後は [GitHub Releases](https://github.com/EmoBrowser/Emo/releases) からWindows版ZIPをダウンロードできます。
+
+1. ZIPをダウンロードし、公開時に記載されるSHA-256を確認して「すべて展開」します。
+2. 同梱のREADME.txtと使用上の注意.txtを読み、展開したEmoフォルダー内の `Emo.exe` を起動します。付属のresourcesフォルダーも必要です。
+3. 実行環境が不足している場合は起動案内に従ってください。
+4. 検索欄にスレッドのURLを入力して閲覧を開始します。
+
+| 項目 | 内容 |
+| --- | --- |
+| 推奨OS | サポート期間内の Windows 11（64ビット） |
+| 必要な実行環境 | .NET 10 Desktop Runtime（x64）、Microsoft Edge WebView2 Runtime |
+| 感情分析AI利用時 | Visual C++ 再頒布可能パッケージ（x64）、推奨空き容量2 GB |
+| 配布形式 | ZIP・無料・ソースコード非公開 |
+
+配布候補の実行ファイルはWindows用のコード署名を付けていないため、警告が表示される場合があります。入手元が不明な場合やハッシュが一致しない場合は実行しないでください。
 
 ## ご意見・不具合報告
 
-[匿名受付フォーム](https://docs.google.com/forms/d/e/1FAIpQLSeYB9yuylVQMY3r37d1h7tonIPs5yVkXkJZF9tudZVbzaUSkA/viewform)
+[匿名受付フォーム](https://docs.google.com/forms/d/e/1FAIpQLSeYB9yuylVQMY3r37d1h7tonIPs5yVkXkJZF9tudZVbzaUSkA/viewform) からご意見や不具合をお寄せください。閲覧履歴・投稿本文・Cookie・個人情報・認証情報は入力しないでください。
 
-## 配布方針
+## 配布方針・プライバシー
 
-Emoは無料配布・ソースコード非公開のアプリです。本リポジトリは配布・更新専用で、開発用ソースコードは掲載しません。利用条件・対応環境・プライバシーに関する詳細は初回公開時に案内します。
+Emoは個人が開発する非公式の5ちゃんねる専用ブラウザです。5ちゃんねる運営とは関係ありません。本リポジトリは配布・更新専用で、開発用ソースコードは掲載しません。
+
+掲示板の閲覧・投稿や画像取得、AI導入、更新確認は外部サービスと通信します。WebView2の既定のSmartScreenは安全性確認のため閲覧先のURLなどをMicrosoftへ送信します。感情分析自体は端末内で行います。利用規約・プライバシーポリシーは配布物と「設定 → Emoについて」から確認できます。
+
+標準キャラクター画像はChatGPTの画像生成機能を用いて制作・選定・調整しています。第三者のライブラリ・モデル等にはそれぞれの利用条件が適用されます。画面中の会話は架空のサンプルです。スクリーンショットは0.17.29の配布候補です。
